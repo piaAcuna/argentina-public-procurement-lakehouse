@@ -1,42 +1,43 @@
 # argentina-public-procurement-lakehouse
 End-to-end Lakehouse architecture analyzing public procurement and corporate registry data using Azure, Databricks, PySpark, and SQL.
 
-# Argentina Public Procurement Lakehouse 🇦🇷
+# Lakehouse de Compras Públicas de Argentina 🇦🇷
 
-An end-to-end Data Engineering project implementing a **Medallion Architecture (Bronze, Silver, Gold)** to ingest, standardize, and cross-reference public procurement data (tenders, awards, contracts, and budgets) with corporate registry records in Argentina.
+Proyecto de ingeniería de datos extremo a extremo con arquitectura **Medallion (Bronce, Plata, Oro)** para ingerir, normalizar y cruzar datos de compras públicas (licitaciones, adjudicaciones, contratos y presupuestos) con registros societarios en Argentina.
 
-## 🎯 Business Problem & Objectives
-Public procurement data and corporate registry records often live in siloed portals with inconsistent naming conventions and formatting issues. This pipeline solves entity resolution challenges to answer key analytical questions:
-* Which companies and suppliers are awarded the highest volume and value of public contracts?
-* What are the average tender-to-award turnaround times across different government agencies?
-* How are contracts distributed across industries, regions, and supplier networks?
+## 🎯 Problema y objetivos
+Los datos de compras y los registros de empresas suelen estar separados y con formatos inconsistentes. Este flujo resuelve el cruce de entidades para responder:
+* ¿Qué empresas y proveedores ganan mayor volumen y monto en licitaciones?
+* ¿Cuánto tardan en promedio los organismos entre apertura y adjudicación?
+* ¿Cómo se reparten los contratos por rubro, provincia y red de proveedores?
 
-## 🏗️ Architecture & Tech Stack
-* **Data Ingestion:** Python / Azure Data Factory (ADF) / Microsoft Fabric Pipelines
-* **Storage & Lakehouse:** Azure Data Lake Storage Gen2 (ADLS) / OneLake & Delta Lake
-* **Data Processing & Entity Resolution:** PySpark (Databricks / Fabric)
-* **Data Modeling:** Spark SQL (Star Schema in Gold Layer)
-* **Data Sources:** Open Data Portal of Argentina (`datos.gob.ar` - COMPR.AR & National Registry of Companies)
+## 🏗️ Arquitectura y stack
+* **Ingesta:** Python / Azure Data Factory (ADF) / Pipelines de Microsoft Fabric
+* **Almacenamiento:** ADLS Gen2 / OneLake y Delta Lake
+* **Procesamiento y cruce:** PySpark (Databricks / Fabric)
+* **Modelado:** Spark SQL (esquema estrella en capa Oro)
+* **Fuentes:** Portal de Datos Abiertos de Argentina (`datos.gob.ar`, COMPR.AR y Registro Nacional de Sociedades)
 
-### Medallion Layers
-1. **Bronze (Raw):** Unmodified CSV/JSON ingestion with metadata timestamps.
-2. **Silver (Cleaned & Enriched):** Schema enforcement, CUIT check-digit validation, text normalization, fuzzy matching for company names, and Delta `MERGE` upserts.
-3. **Gold (Curated):** Dimensional model (`fact_awards`, `dim_suppliers`, `dim_agencies`, `dim_date`) optimized for BI reporting.
+### Capas Medallion
+1. **Bronce (crudo):** CSV/JSON sin tocar con marca de tiempo de ingesta.
+2. **Plata (limpio):** validación de dígito verificador de CUIT, normalización de textos, similitud de razones sociales y `MERGE` incremental en Delta.
+3. **Oro (analítico):** modelo dimensional (`fact_awards`, `dim_suppliers`, `dim_agencies`, `dim_date`) listo para BI.
 
-## 📂 Repository Structure
+## 📂 Estructura del repositorio
 ```text
-├── adf_pipelines/   # Azure Data Factory / Fabric pipeline JSON definitions
-├── docs/            # Architecture diagrams and data dictionaries
-├── notebooks/       # PySpark and SQL notebooks for Bronze, Silver, and Gold layers
-├── src/             # Modular Python utilities (CUIT validator, normalization helpers)
-└── tests/           # Unit tests using pytest
+├── adf_pipelines/   # JSON de pipelines de ADF o Fabric
+├── docs/            # Diagramas y diccionario de datos
+├── notebooks/       # Notebooks de PySpark y SQL (Bronce, Plata, Oro)
+├── src/             # Utilidades Python (validador de CUIT, helpers)
+└── tests/           # Pruebas unitarias con pytest
 ```
 
-## 🚀 Roadmap
-- [x] Repository setup and Medallion architecture design
-- [x] CUIT validation and entity standardization module (`src/cuit_validator.py`)
-- [ ] Automated ingestion pipeline for `datos.gob.ar` datasets (Bronze)
-- [ ] PySpark entity resolution and Delta Lake transformations (Silver)
-- [ ] Star Schema dimensional modeling (Gold)
-- [ ] Power BI analytical dashboard
+## 🚀 Avance
+- [x] Repositorio y estructura Medallion
+- [x] Validador de CUIT (`src/cuit_validator.py`)
+- [ ] Ingesta automática desde `datos.gob.ar` (Bronce)
+- [ ] Limpieza, cruce por CUIT y Delta Lake (Plata)
+- [ ] Esquema estrella (Oro)
+- [ ] Tablero en Power BI
+
 
